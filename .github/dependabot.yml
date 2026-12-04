@@ -26,8 +26,10 @@ updates:
       actions-toolkit:
         patterns:
           - "@actions/*"
+        update-types: ["minor", "patch"]
       dev-dependencies:
         dependency-type: "development"
+        update-types: ["minor", "patch"]
       npm-minor-and-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
