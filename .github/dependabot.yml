@@ -5,6 +5,9 @@
 # repository settings under Security > Code security and analysis; keep both on.
 #
 # Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates
+#
+# Dependabot PRs are not auto-merged: walle (the tpp-walle GitHub App) routes
+# them to Infra & Devops, and a person merges once CI is green.
 version: 2
 updates:
   # JavaScript/TypeScript dependencies (package.json + bun.lock).
@@ -25,6 +28,9 @@ updates:
           - "@actions/*"
       dev-dependencies:
         dependency-type: "development"
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   # The GitHub Actions used by this repo's own workflows (CI, self-test).
   - package-ecosystem: "github-actions"
@@ -37,3 +43,7 @@ updates:
       - "github-actions"
     commit-message:
       prefix: "ci"
+    groups:
+      github-actions-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
